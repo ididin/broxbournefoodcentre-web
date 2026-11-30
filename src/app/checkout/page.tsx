@@ -18,7 +18,7 @@ const POSTAL_CITY_MAP: Record<string, string> = {
 const SERVED_POSTAL_CODES = Object.keys(POSTAL_CITY_MAP);
 
 export default function CheckoutPage() {
-    const { items, getTotalPrice, clearCart } = useCartStore();
+    const { items, getTotalPrice, clearCart, removeItem } = useCartStore();
     const router = useRouter();
     const { data: session, status } = useSession();
     
@@ -169,6 +169,9 @@ export default function CheckoutPage() {
                 clearCart();
             } else {
                 const errorData = await res.json();
+                if (Array.isArray(errorData.missingItemIds) && errorData.missingItemIds.length > 0) {
+                    errorData.missingItemIds.forEach((id: string) => removeItem(id));
+                }
                 alert(`Order could not be placed. ${errorData.error || 'Please try again.'}`);
             }
         } catch (error) {

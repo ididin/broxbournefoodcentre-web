@@ -16,7 +16,18 @@ const squareClient = new SquareClient({
 export async function POST(req: Request) {
     try {
         const session = await getServerSession(authOptions);
-        const userId = session?.user?.id || null;
+        let userId: string | null = session?.user?.id || null;
+
+        // Verify session user still exists in DB (prevents FK crash on stale JWT cookies)
+        if (userId) {
+            const existingUser = await prisma.user.findUnique({
+                where: { id: userId },
+                select: { id: true },
+            });
+            if (!existingUser) {
+                userId = null;
+            }
+        }
 
         const body = await req.json();
         const { guestEmail, deliveryAddress, deliveryTimePref, paymentMethod, totalAmount, items, squareToken } = body;
@@ -24,6 +35,40 @@ export async function POST(req: Request) {
         // Basic validation
         if (!deliveryAddress || !totalAmount || !items || items.length === 0) {
             return NextResponse.json({ error: 'Missing required fields or empty cart' }, { status: 400 });
+        }
+
+        // Validate that every cart item references an existing Product in DB (prevents FK crash on stale localStorage cart)
+        const normalizedItems = items.map((item: any) => ({
+            ...item,
+            resolvedProductId: item.productId || item.id,
+        }));
+
+        const requestedProductIds = Array.from(
+            new Set(normalizedItems.map((i: any) => i.resolvedProductId).filter(Boolean))
+        ) as string[];
+
+        const existingProducts = await prisma.product.findMany({
+            where: { id: { in: requestedProductIds } },
+            select: { id: true },
+        });
+        const existingProductSet = new Set(existingProducts.map((p) => p.id));
+
+        const missingItems = normalizedItems.filter(
+            (i: any) => !existingProductSet.has(i.resolvedProductId)
+        );
+
+        if (missingItems.length > 0) {
+            const missingNames = missingItems
+                .map((i: any) => i.name || i.resolvedProductId)
+                .slice(0, 5)
+                .join(', ');
+            return NextResponse.json(
+                {
+                    error: `Some items in your cart are no longer available (${missingNames}). Please remove them or clear your cart and try again.`,
+                    missingItemIds: missingItems.map((i: any) => i.id),
+                },
+                { status: 400 }
+            );
         }
 
         let mappedPaymentMethod = 'CASH_ON_DELIVERY';
@@ -93,11 +138,11 @@ export async function POST(req: Request) {
                 totalAmount: Number(totalAmount),
                 status: initialStatus as any,
                 orderItems: {
-                    create: items.map((item: any) => ({
-                        productId: item.productId || item.id,
+                    create: normalizedItems.map((item: any) => ({
+                        productId: item.resolvedProductId,
                         variantName: item.variantName || null,
-                        quantity: item.quantity,
-                        priceAtBuy: item.price
+                        quantity: Number(item.quantity) || 1,
+                        priceAtBuy: Number(item.price) || 0
                     }))
                 }
             },
@@ -110,8 +155,9 @@ export async function POST(req: Request) {
         sendOrderNotification(order, items).catch(e => console.error("Failed to send order email:", e));
 
         return NextResponse.json({ success: true, orderId: order.id, orderNumber: order.orderNumber }, { status: 201 });
-    } catch (error) {
+    } catch (error: any) {
         console.error('Order creation failed:', error);
-        return NextResponse.json({ error: 'Failed to create order' }, { status: 500 });
+        const code = error?.code ? ` (${error.code})` : '';
+        return NextResponse.json({ error: `Failed to create order${code}` }, { status: 500 });
     }
 }
