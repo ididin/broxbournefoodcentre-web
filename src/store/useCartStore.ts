@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { trackAddToCart } from '@/lib/analytics';
 
 export interface CartItem {
     id: string; // Composite ID: productId + variantName
@@ -41,6 +42,7 @@ export const useCartStore = create<CartStore>()(
                 } else {
                     set({ items: [...currentItems, item] });
                 }
+                trackAddToCart(item);
                 // Auto open cart on add: Disabled globally per user request
                 // set({ isCartOpen: true });
             },

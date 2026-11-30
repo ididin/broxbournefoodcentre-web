@@ -161,7 +161,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
         
-        {/* Google Analytics */}
+        {/* Google Analytics & Google Ads Tag */}
         <Script
           strategy="afterInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=G-5E70DLVMZ9`}
@@ -176,7 +176,13 @@ export default function RootLayout({
               gtag('js', new Date());
               gtag('config', 'G-5E70DLVMZ9', {
                 page_path: window.location.pathname,
+                allow_enhanced_conversions: true,
               });
+              ${
+                process.env.NEXT_PUBLIC_GOOGLE_ADS_ID
+                  ? `gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}', { allow_enhanced_conversions: true });`
+                  : ''
+              }
             `,
           }}
         />

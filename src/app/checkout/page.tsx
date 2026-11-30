@@ -1,11 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useCartStore } from '@/store/useCartStore';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useSession } from 'next-auth/react';
 import { PaymentForm, CreditCard } from 'react-square-web-payments-sdk';
+import { trackBeginCheckout, trackOrderPurchase } from '@/lib/analytics';
 
 const POSTAL_CITY_MAP: Record<string, string> = {
     'EN8': 'Waltham Cross',
@@ -37,6 +38,14 @@ export default function CheckoutPage() {
     const [isSuccess, setIsSuccess] = useState(false);
     const [orderNumber, setOrderNumber] = useState<string | null>(null);
     const [selectedAddressId, setSelectedAddressId] = useState<string>('new');
+    const hasTrackedCheckout = useRef(false);
+
+    useEffect(() => {
+        if (!hasTrackedCheckout.current && items.length > 0 && !isSuccess) {
+            hasTrackedCheckout.current = true;
+            trackBeginCheckout(items, getTotalPrice());
+        }
+    }, [items, isSuccess, getTotalPrice]);
 
     useEffect(() => {
         if (status === 'authenticated') {
@@ -141,6 +150,20 @@ export default function CheckoutPage() {
 
             if (res.ok) {
                 const data = await res.json();
+                trackOrderPurchase({
+                    orderNumber: data.orderNumber || `BFC-${Date.now()}`,
+                    totalAmount,
+                    deliveryFee,
+                    paymentMethod: formData.paymentMethod,
+                    items,
+                    customer: {
+                        email: formData.email,
+                        phone: formData.phone,
+                        name: formData.name,
+                        postalCode: formData.postalCode,
+                        city,
+                    },
+                });
                 setOrderNumber(data.orderNumber);
                 setIsSuccess(true);
                 clearCart();

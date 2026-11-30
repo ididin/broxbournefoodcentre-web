@@ -9,6 +9,7 @@ function LoginForm() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const registered = searchParams.get('registered');
+    const reset = searchParams.get('reset');
     const callbackUrl = searchParams.get('callbackUrl') || '/';
 
     const [formData, setFormData] = useState({
@@ -62,6 +63,12 @@ function LoginForm() {
                     </div>
                 )}
 
+                {reset === 'true' && (
+                    <div className="bg-emerald-50 text-emerald-600 p-4 rounded-lg text-sm text-center font-bold border border-emerald-100">
+                        Password reset successful! Please sign in with your new password.
+                    </div>
+                )}
+
                 {error && (
                     <div className="bg-red-50 text-red-500 p-3 rounded-lg text-sm text-center font-medium">
                         {error}
@@ -103,9 +110,9 @@ function LoginForm() {
                         </div>
 
                         <div className="text-sm">
-                            <a href="#" className="font-medium text-emerald-600 hover:text-emerald-500">
+                            <Link href="/forgot-password" className="font-medium text-emerald-600 hover:text-emerald-500">
                                 Forgot password?
-                            </a>
+                            </Link>
                         </div>
                     </div>
 

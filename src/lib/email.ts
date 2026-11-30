@@ -77,3 +77,53 @@ export const sendOrderNotification = async (order: any, items: any[]) => {
         return { success: false, error };
     }
 };
+
+export const sendPasswordResetEmail = async (
+    toEmail: string,
+    resetUrl: string,
+    userName?: string | null
+) => {
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+        console.error('EMAIL_USER or EMAIL_PASS is not configured.');
+        return { success: false, error: 'Email service is not configured.' };
+    }
+
+    const greeting = userName ? `Hi ${userName},` : 'Hello,';
+
+    const htmlContent = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #1f2937; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
+            <h2 style="color: #047857; text-align: center; margin-bottom: 24px;">Reset Your Password</h2>
+            <p style="font-size: 15px; line-height: 1.6;">${greeting}</p>
+            <p style="font-size: 15px; line-height: 1.6;">
+                We received a request to reset the password for your <strong>Broxbourne Food Centre</strong> account.
+                Click the button below to choose a new password:
+            </p>
+            <div style="text-align: center; margin: 32px 0;">
+                <a href="${resetUrl}" style="display: inline-block; background-color: #000000; color: #ffffff; text-decoration: none; font-weight: bold; padding: 14px 28px; border-radius: 8px; font-size: 15px;">
+                    Reset Password
+                </a>
+            </div>
+            <p style="font-size: 13px; color: #6b7280; line-height: 1.6;">
+                This link will expire in <strong>1 hour</strong> and can only be used once. If you didn&apos;t request a password reset, you can safely ignore this email.
+            </p>
+            <p style="font-size: 12px; color: #9ca3af; word-break: break-all; margin-top: 24px; border-top: 1px solid #e5e7eb; padding-top: 16px;">
+                If the button doesn&apos;t work, copy and paste this link into your browser:<br />
+                <a href="${resetUrl}" style="color: #047857;">${resetUrl}</a>
+            </p>
+        </div>
+    `;
+
+    try {
+        const info = await transporter.sendMail({
+            from: `"Broxbourne Food Centre" <${process.env.EMAIL_USER}>`,
+            to: toEmail,
+            subject: 'Reset your password — Broxbourne Food Centre',
+            html: htmlContent,
+        });
+        console.log('Password reset email sent:', info.messageId);
+        return { success: true, messageId: info.messageId };
+    } catch (error) {
+        console.error('Error sending password reset email:', error);
+        return { success: false, error };
+    }
+};
