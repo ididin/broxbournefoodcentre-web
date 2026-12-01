@@ -5,12 +5,14 @@ import GroceryDeliveryClient, {
   CleanProduct,
 } from './GroceryDeliveryClient';
 
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
+
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Online Grocery Delivery EN10, EN11, EN8 & EN9 | Fresh Local Supermarket',
+  title: `Online Grocery Delivery ${DELIVERY_POSTCODES_SHORT} | Fresh Local Supermarket`,
   description:
-    'Order fresh fruit & veg, dairy, bakery, pantry staples, snacks, and soft drinks online from Broxbourne Food Centre. Fast 24-hour doorstep delivery across Broxbourne (EN10), Hoddesdon (EN11), Cheshunt & Waltham Cross (EN8), and Waltham Abbey (EN9). Free delivery over £50.',
+    `Order fresh fruit & veg, dairy, bakery, pantry staples, snacks, and soft drinks online from Broxbourne Food Centre. Fast 24-hour doorstep delivery across ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow). Free delivery over £50.`,
   alternates: {
     canonical: 'https://broxbournefoodcentre.com/grocery-delivery',
   },

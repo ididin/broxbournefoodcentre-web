@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FileText, ShieldCheck, Truck, CreditCard, RotateCcw, AlertTriangle } from 'lucide-react';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export const metadata: Metadata = {
   title: 'Terms & Conditions',
   description:
-    'Read the Terms & Conditions for online grocery orders, 24-hour local home delivery (EN10, EN11, EN8, EN9), payments, age-restricted items, and refunds at Broxbourne Food Centre.',
+    `Read the Terms & Conditions for online grocery orders, 24-hour local home delivery (${DELIVERY_POSTCODES_SHORT}), payments, age-restricted items, and refunds at Broxbourne Food Centre.`,
   alternates: {
     canonical: 'https://broxbournefoodcentre.com/terms',
   },
 };
 
 export default function TermsPage() {
-  const lastUpdated = 'November 2026';
+  const lastUpdated = 'December 2026';
 
   return (
     <div className="bg-[#f8f9fa] min-h-screen">
@@ -23,7 +24,7 @@ export default function TermsPage() {
         </div>
         <h1 className="text-3xl sm:text-5xl font-black mb-3 tracking-tight">Terms &amp; Conditions</h1>
         <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto">
-          Clear, fair terms for shopping online with Broxbourne Food Centre across Broxbourne (EN10), Hoddesdon (EN11), Cheshunt &amp; Waltham Cross (EN8), and Waltham Abbey (EN9).
+          Clear, fair terms for shopping online with Broxbourne Food Centre across {DELIVERY_POSTCODES_SHORT}.
         </p>
         <p className="text-emerald-200 text-xs mt-4">Last updated: {lastUpdated}</p>
       </div>
@@ -35,7 +36,7 @@ export default function TermsPage() {
             <Truck className="w-6 h-6 text-emerald-600 mb-2" />
             <h2 className="font-bold text-slate-900 text-sm">Local Delivery Areas</h2>
             <p className="text-xs text-slate-600 mt-1">
-              EN8, EN9, EN10 &amp; EN11 within 24 hours. Free over £50 (£6.99 under £50).
+              {DELIVERY_POSTCODES_SHORT} within 24 hours. Free over £50 (£6.99 under £50).
             </p>
           </div>
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
@@ -106,9 +107,10 @@ export default function TermsPage() {
             <ul className="list-disc pl-5 space-y-2">
               <li>
                 <strong>Delivery Coverage:</strong> We deliver exclusively to residential and local
-                addresses within postcodes <strong>EN10</strong> (Broxbourne, Wormley, Turnford),{' '}
-                <strong>EN11</strong> (Hoddesdon), <strong>EN8</strong> (Waltham Cross, Cheshunt), and{' '}
-                <strong>EN9</strong> (Waltham Abbey, Nazeing).
+                addresses within postcodes <strong>EN1–EN11</strong> (Enfield, Barnet, Potters Bar,
+                Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Wormley, Turnford &amp; Hoddesdon),{' '}
+                <strong>SG11–SG13</strong> (Ware &amp; Hertford), and{' '}
+                <strong>CM17–CM20</strong> (Harlow &amp; Old Harlow).
               </li>
               <li>
                 <strong>Delivery Timeframe:</strong> Orders are packed fresh at our Broxbourne store and

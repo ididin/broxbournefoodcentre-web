@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export default function Footer() {
     return (
@@ -7,7 +8,7 @@ export default function Footer() {
                 <div>
                     <h3 className="text-white text-lg font-bold mb-4">Broxbourne Food Centre</h3>
                     <p className="text-sm leading-relaxed">
-                        Delivering fresh groceries and house essentials directly to your doorstep in Broxbourne, EN10, EN11, EN8, and EN9.
+                        Delivering fresh groceries and house essentials directly to your doorstep across {DELIVERY_POSTCODES_SHORT} (Broxbourne, Hoddesdon, Cheshunt, Enfield, Barnet, Potters Bar, Hertford, Ware &amp; Harlow).
                     </p>
                 </div>
 

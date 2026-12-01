@@ -20,21 +20,18 @@ export interface ProductSeoOutput {
   deliveryBadgeArea: string;
 }
 
+import {
+  SERVED_POSTAL_CODES,
+  DELIVERY_TOWNS as ALL_DELIVERY_TOWNS,
+  DELIVERY_POSTCODES_SHORT,
+} from '@/lib/delivery-areas';
+
 export const SITE_URL = 'https://broxbournefoodcentre.com';
 export const STORE_NAME = 'Broxbourne Food Centre';
 
-export const DELIVERY_POSTCODES = ['EN10', 'EN11', 'EN8', 'EN9'] as const;
+export const DELIVERY_POSTCODES = SERVED_POSTAL_CODES;
 
-export const DELIVERY_TOWNS = [
-  'Broxbourne',
-  'Hoddesdon',
-  'Cheshunt',
-  'Waltham Cross',
-  'Waltham Abbey',
-  'Wormley',
-  'Turnford',
-  'Nazeing',
-] as const;
+export const DELIVERY_TOWNS = ALL_DELIVERY_TOWNS;
 
 /**
  * Deterministic hash so each product consistently gets its own unique copy angle
@@ -211,11 +208,12 @@ function getCategoryProfile(categoryName: string): CategoryProfile {
 
 const LOCAL_AREA_CLUSTERS = [
   { label: 'Broxbourne (EN10) & Hoddesdon (EN11)', short: 'Broxbourne & Hoddesdon', postcodes: 'EN10, EN11' },
-  { label: 'Cheshunt, Waltham Cross (EN8) & Broxbourne (EN10)', short: 'Cheshunt & Waltham Cross', postcodes: 'EN8, EN10' },
+  { label: 'Cheshunt, Waltham Cross (EN7–EN8) & Broxbourne (EN10)', short: 'Cheshunt & Waltham Cross', postcodes: 'EN7, EN8, EN10' },
+  { label: 'Enfield (EN1–EN3), Barnet (EN4–EN5) & Potters Bar (EN6)', short: 'Enfield, Barnet & Potters Bar', postcodes: 'EN1–EN6' },
   { label: 'Waltham Abbey (EN9), Broxbourne (EN10) & Hoddesdon (EN11)', short: 'Waltham Abbey & EN10', postcodes: 'EN9, EN10, EN11' },
-  { label: 'Broxbourne, Hoddesdon, Cheshunt & Waltham Abbey', short: 'EN10, EN11, EN8 & EN9', postcodes: 'EN10, EN11, EN8, EN9' },
-  { label: 'Wormley, Turnford, Broxbourne (EN10) & Hoddesdon (EN11)', short: 'Broxbourne, Wormley & EN11', postcodes: 'EN10, EN11' },
-  { label: 'Waltham Cross (EN8), Waltham Abbey (EN9) & Broxbourne (EN10)', short: 'EN8, EN9 & EN10', postcodes: 'EN8, EN9, EN10' },
+  { label: 'Hertford (SG13), Ware (SG11–SG12) & Hoddesdon (EN11)', short: 'Hertford & Ware', postcodes: 'SG11–SG13, EN11' },
+  { label: 'Harlow (CM17–CM20), Broxbourne (EN10) & Hoddesdon (EN11)', short: 'Harlow & Broxbourne', postcodes: 'CM17–CM20, EN10' },
+  { label: 'Broxbourne, Enfield, Hertford, Ware & Harlow', short: DELIVERY_POSTCODES_SHORT, postcodes: DELIVERY_POSTCODES_SHORT },
 ] as const;
 
 const TITLE_PATTERNS = [
@@ -305,8 +303,8 @@ export function buildProductSeo(product: ProductSeoInput): ProductSeoOutput {
   ];
 
   const pageBody = hasCustomDesc
-    ? `${product.description!.trim()} ${closer} Serving ${area.label} (EN10, EN11, EN8 & EN9).`
-    : `${pick(pageOpeners, seed, 8)} ${benefit}. ${closer} We deliver directly to homes across ${area.label} and surrounding EN10, EN11, EN8 & EN9 neighbourhoods.`;
+    ? `${product.description!.trim()} ${closer} Serving ${area.label} (${DELIVERY_POSTCODES_SHORT}).`
+    : `${pick(pageOpeners, seed, 8)} ${benefit}. ${closer} We deliver directly to homes across ${area.label} and surrounding ${DELIVERY_POSTCODES_SHORT} neighbourhoods.`;
 
   const keywords = Array.from(
     new Set([
@@ -319,10 +317,10 @@ export function buildProductSeo(product: ProductSeoInput): ProductSeoOutput {
       ...profile.keywords,
       'delivery market near me',
       'online supermarket Broxbourne',
-      'grocery delivery EN10',
-      'grocery delivery EN11',
-      'grocery delivery EN8',
-      'grocery delivery EN9',
+      'grocery delivery EN1 to EN11',
+      'grocery delivery Enfield Barnet Potters Bar',
+      'grocery delivery Hertford Ware SG11 SG12 SG13',
+      'grocery delivery Harlow CM17 CM18 CM19 CM20',
       'Broxbourne Food Centre',
     ])
   );

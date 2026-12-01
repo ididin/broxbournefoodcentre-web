@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Lock, Shield, Cookie, UserCheck } from 'lucide-react';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
-    'Learn how Broxbourne Food Centre collects, uses, and protects your personal data under UK GDPR when you shop online for local grocery delivery in EN10, EN11, EN8 & EN9.',
+    `Learn how Broxbourne Food Centre collects, uses, and protects your personal data under UK GDPR when you shop online for local grocery delivery across ${DELIVERY_POSTCODES_SHORT}.`,
   alternates: {
     canonical: 'https://broxbournefoodcentre.com/privacy',
   },
 };
 
 export default function PrivacyPage() {
-  const lastUpdated = 'November 2026';
+  const lastUpdated = 'December 2026';
 
   return (
     <div className="bg-[#f8f9fa] min-h-screen">
@@ -74,8 +75,7 @@ export default function PrivacyPage() {
                 <strong>Identity &amp; Contact Data:</strong> Your name, email address, and phone number.
               </li>
               <li>
-                <strong>Delivery Information:</strong> Your street address, postcode (EN8, EN9, EN10,
-                EN11), city, and delivery time preferences.
+                <strong>Delivery Information:</strong> Your street address, postcode ({DELIVERY_POSTCODES_SHORT}), city, and delivery time preferences.
               </li>
               <li>
                 <strong>Order &amp; Account History:</strong> Items purchased, order numbers, saved

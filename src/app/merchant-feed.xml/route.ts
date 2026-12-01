@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { buildProductSeo, SITE_URL, STORE_NAME } from '@/lib/seo';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export const dynamic = 'force-dynamic';
 
@@ -153,7 +154,7 @@ export async function GET() {
       <g:product_type>${escapeXml(categoryName)}</g:product_type>
       <g:shipping>
         <g:country>GB</g:country>
-        <g:service>Local Delivery (EN8, EN9, EN10, EN11)</g:service>
+        <g:service>Local Delivery (${escapeXml(DELIVERY_POSTCODES_SHORT)})</g:service>
         <g:price>${shippingPrice} GBP</g:price>
       </g:shipping>
     </item>`);
@@ -164,7 +165,7 @@ export async function GET() {
   <channel>
     <title>${escapeXml(STORE_NAME)} Product Feed</title>
     <link>${SITE_URL}</link>
-    <description>Local online supermarket &amp; grocery delivery in Broxbourne (EN10), Hoddesdon (EN11), Cheshunt &amp; Waltham Cross (EN8), and Waltham Abbey (EN9).</description>
+    <description>Local online supermarket &amp; grocery delivery across ${escapeXml(DELIVERY_POSTCODES_SHORT)} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford &amp; Harlow).</description>
 ${itemsXml.join('\n')}
   </channel>
 </rss>`;

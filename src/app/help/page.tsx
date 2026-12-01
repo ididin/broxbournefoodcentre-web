@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HelpCircle, Truck, CreditCard, RotateCcw, Clock, Phone, MapPin, ShieldAlert } from 'lucide-react';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export const metadata: Metadata = {
-  title: 'Help Centre & FAQs | Local Grocery Delivery EN10, EN11, EN8, EN9',
+  title: `Help Centre & FAQs | Local Grocery Delivery ${DELIVERY_POSTCODES_SHORT}`,
   description:
-    'Find quick answers about online grocery shopping, 24-hour doorstep delivery in Broxbourne (EN10), Hoddesdon (EN11), Waltham Cross & Cheshunt (EN8), and Waltham Abbey (EN9), delivery fees, payments, and returns.',
+    `Find quick answers about online grocery shopping, 24-hour doorstep delivery across ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow), delivery fees, payments, and returns.`,
   alternates: {
     canonical: 'https://broxbournefoodcentre.com/help',
   },
@@ -18,7 +19,7 @@ const FAQ_GROUPS = [
     items: [
       {
         q: 'Which areas do you deliver groceries to?',
-        a: 'We deliver directly from our Broxbourne supermarket to homes across EN10 (Broxbourne, Wormley, Turnford), EN11 (Hoddesdon), EN8 (Waltham Cross, Cheshunt), and EN9 (Waltham Abbey, Nazeing).',
+        a: 'We deliver directly from our Broxbourne supermarket to homes across EN1, EN2, EN3 (Enfield), EN4, EN5 (Barnet), EN6 (Potters Bar), EN7, EN8 (Cheshunt & Waltham Cross), EN9 (Waltham Abbey & Nazeing), EN10 (Broxbourne, Wormley & Turnford), EN11 (Hoddesdon), SG11, SG12 (Ware), SG13 (Hertford), and CM17, CM18, CM19, CM20 (Harlow).',
       },
       {
         q: 'How fast is delivery?',
@@ -98,7 +99,7 @@ export default function HelpPage() {
         </div>
         <h1 className="text-3xl sm:text-5xl font-black mb-3 tracking-tight">Help Centre &amp; FAQs</h1>
         <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto">
-          Everything you need to know about shopping online and getting fresh groceries delivered to your door in EN10, EN11, EN8 &amp; EN9.
+          Everything you need to know about shopping online and getting fresh groceries delivered to your door across {DELIVERY_POSTCODES_SHORT}.
         </p>
       </div>
 

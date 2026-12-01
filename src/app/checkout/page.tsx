@@ -7,15 +7,13 @@ import Image from 'next/image';
 import { useSession } from 'next-auth/react';
 import { PaymentForm, CreditCard } from 'react-square-web-payments-sdk';
 import { trackBeginCheckout, trackOrderPurchase } from '@/lib/analytics';
-
-const POSTAL_CITY_MAP: Record<string, string> = {
-    'EN8': 'Waltham Cross',
-    'EN9': 'Waltham Abbey',
-    'EN10': 'Broxbourne',
-    'EN11': 'Hoddesdon'
-};
-
-const SERVED_POSTAL_CODES = Object.keys(POSTAL_CITY_MAP);
+import {
+    POSTAL_CITY_MAP,
+    SERVED_POSTAL_CODES,
+    DELIVERY_AREA_GROUPS,
+    DELIVERY_POSTCODES_SHORT,
+    extractServedPostcodePrefix,
+} from '@/lib/delivery-areas';
 
 export default function CheckoutPage() {
     const { items, getTotalPrice, clearCart, removeItem } = useCartStore();
@@ -96,9 +94,7 @@ export default function CheckoutPage() {
                 sArea = pCode;
                 pCode = '';
             } else {
-                // If it's a new style address, serviceArea might be stored in the address object (if db was updated),
-                // but let's just try to infer or fallback.
-                sArea = address.serviceArea || '';
+                sArea = address.serviceArea || extractServedPostcodePrefix(pCode);
             }
 
             setFormData(prev => ({
@@ -130,8 +126,8 @@ export default function CheckoutPage() {
         const deliveryFee = subtotal >= 50 ? 0 : 6.99;
         const totalAmount = subtotal + deliveryFee;
 
-        const city = POSTAL_CITY_MAP[formData.serviceArea] || 'London';
-        const fullAddress = `${formData.addressLine}, ${formData.postalCode}, ${city}, London`;
+        const city = POSTAL_CITY_MAP[formData.serviceArea] || 'UK';
+        const fullAddress = `${formData.addressLine}, ${formData.postalCode}, ${city}, UK`;
 
         try {
             const res = await fetch('/api/orders', {
@@ -277,16 +273,20 @@ export default function CheckoutPage() {
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Service Area</label>
                                     <select required className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-black outline-none bg-white" value={formData.serviceArea} onChange={e => setFormData({ ...formData, serviceArea: e.target.value })}>
                                         <option value="" disabled>Select area</option>
-                                        {SERVED_POSTAL_CODES.map(code => (
-                                            <option key={code} value={code}>{code}</option>
+                                        {DELIVERY_AREA_GROUPS.map(group => (
+                                            <optgroup key={group.label} label={group.label}>
+                                                {group.codes.map(code => (
+                                                    <option key={code} value={code}>{code} — {POSTAL_CITY_MAP[code]}</option>
+                                                ))}
+                                            </optgroup>
                                         ))}
                                     </select>
-                                    <p className="text-xs text-emerald-600 mt-1">We only deliver to these areas.</p>
+                                    <p className="text-xs text-emerald-600 mt-1">We deliver to {DELIVERY_POSTCODES_SHORT}.</p>
                                 </div>
                             </div>
                             <div className="mb-4">
                                 <label className="block text-sm font-medium text-gray-700 mb-1">Postal Code</label>
-                                <input required type="text" placeholder="e.g. EN10 6RF" className="w-full md:w-1/2 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-black outline-none" value={formData.postalCode} onChange={e => setFormData({ ...formData, postalCode: e.target.value })} />
+                                <input required type="text" placeholder="e.g. EN10 6RF, SG13 8AB, CM18 7XY" className="w-full md:w-1/2 px-4 py-2 border rounded-lg focus:ring-2 focus:ring-black outline-none" value={formData.postalCode} onChange={e => setFormData({ ...formData, postalCode: e.target.value })} />
                             </div>
 
                             <div className="mt-4">

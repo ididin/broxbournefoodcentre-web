@@ -5,15 +5,7 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useCartStore } from '@/store/useCartStore';
-
-const POSTAL_CITY_MAP: Record<string, string> = {
-    'EN8': 'Waltham Cross',
-    'EN9': 'Waltham Abbey',
-    'EN10': 'Broxbourne',
-    'EN11': 'Hoddesdon'
-};
-
-const SERVED_POSTAL_CODES = Object.keys(POSTAL_CITY_MAP);
+import { POSTAL_CITY_MAP, DELIVERY_AREA_GROUPS } from '@/lib/delivery-areas';
 
 export default function ProfilePage() {
     const { data: session, status } = useSession();
@@ -284,8 +276,12 @@ export default function ProfilePage() {
                                         }}
                                     >
                                         <option value="" disabled>Select code</option>
-                                        {SERVED_POSTAL_CODES.map(code => (
-                                            <option key={code} value={code}>{code}</option>
+                                        {DELIVERY_AREA_GROUPS.map(group => (
+                                            <optgroup key={group.label} label={group.label}>
+                                                {group.codes.map(code => (
+                                                    <option key={code} value={code}>{code} — {POSTAL_CITY_MAP[code]}</option>
+                                                ))}
+                                            </optgroup>
                                         ))}
                                     </select>
                                 </div>

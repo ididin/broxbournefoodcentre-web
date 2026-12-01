@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import ProductCard from '@/components/ui/ProductCard';
 import CartSidebar from '@/components/cart/CartSidebar';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 import {
   Search,
   Tag,
@@ -95,7 +96,7 @@ export default function GroceryDeliveryClient({ categories, products }: Props) {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-emerald-100 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full mb-4">
               <MapPin className="w-4 h-4" />
-              Local Home Delivery: EN10, EN11, EN8 &amp; EN9
+              Local Home Delivery: {DELIVERY_POSTCODES_SHORT}
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
               Fresh Local Grocery Delivery Straight to Your Door
@@ -103,7 +104,9 @@ export default function GroceryDeliveryClient({ categories, products }: Props) {
             <p className="text-emerald-50/90 text-base sm:text-lg leading-relaxed mb-6">
               Order fresh fruit &amp; vegetables, dairy, bakery, pantry staples, soft drinks,
               and household essentials online from Broxbourne Food Centre. Delivered across
-              Broxbourne, Hoddesdon, Cheshunt, Waltham Cross &amp; Waltham Abbey within 24 hours.
+              EN1–EN11, SG11–SG13 &amp; CM17–CM20 (Enfield, Barnet, Potters Bar, Cheshunt,
+              Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford &amp; Harlow)
+              within 24 hours.
             </p>
           </div>
 
@@ -360,33 +363,47 @@ export default function GroceryDeliveryClient({ categories, products }: Props) {
               We deliver fresh supermarket shopping directly from our store at 5-6 The Precinct,
               Broxbourne (EN10 7HY) to homes in the following postcodes:
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
               <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50/70">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900">EN10 — Broxbourne</p>
-                  <p className="text-slate-600">Broxbourne, Wormley &amp; Turnford</p>
+                  <p className="font-bold text-slate-900">EN1, EN2 &amp; EN3 — Enfield</p>
+                  <p className="text-slate-600">Enfield Town, Bush Hill Park, Ponders End &amp; Brimsdown</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50/70">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900">EN11 — Hoddesdon</p>
-                  <p className="text-slate-600">Hoddesdon &amp; surrounding residential areas</p>
+                  <p className="font-bold text-slate-900">EN4, EN5 &amp; EN6 — Barnet &amp; Potters Bar</p>
+                  <p className="text-slate-600">Cockfosters, East Barnet, High Barnet &amp; Potters Bar</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50/70">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900">EN8 — Cheshunt &amp; Waltham Cross</p>
-                  <p className="text-slate-600">Cheshunt, Waltham Cross &amp; nearby streets</p>
+                  <p className="font-bold text-slate-900">EN7, EN8 &amp; EN9 — Cheshunt &amp; Waltham</p>
+                  <p className="text-slate-600">Goffs Oak, Cheshunt, Waltham Cross, Waltham Abbey &amp; Nazeing</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50/70">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-slate-900">EN9 — Waltham Abbey</p>
-                  <p className="text-slate-600">Waltham Abbey &amp; Nazeing</p>
+                  <p className="font-bold text-slate-900">EN10 &amp; EN11 — Broxbourne &amp; Hoddesdon</p>
+                  <p className="text-slate-600">Broxbourne, Wormley, Turnford &amp; Hoddesdon</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50/70">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-slate-900">SG11, SG12 &amp; SG13 — Ware &amp; Hertford</p>
+                  <p className="text-slate-600">Ware, Hertford, Standon &amp; surrounding villages</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-emerald-50/70">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <p className="font-bold text-slate-900">CM17, CM18, CM19 &amp; CM20 — Harlow</p>
+                  <p className="text-slate-600">Harlow, Old Harlow &amp; Church Langley</p>
                 </div>
               </div>
             </div>

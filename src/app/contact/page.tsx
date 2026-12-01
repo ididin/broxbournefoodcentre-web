@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { MapPin, Phone, Clock, CheckCircle } from 'lucide-react';
+import { DELIVERY_AREA_GROUPS } from '@/lib/delivery-areas';
 
 export default function ContactPage() {
     const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -86,8 +87,15 @@ export default function ContactPage() {
                         {/* Delivery Areas */}
                         <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
                             <p className="text-sm font-bold text-emerald-700 mb-2">🚚 Delivery Areas</p>
-                            <p className="text-sm text-emerald-600">EN8 (Waltham Cross) · EN9 (Waltham Abbey) · EN10 (Broxbourne) · EN11 (Hoddesdon)</p>
-                            <p className="text-xs text-emerald-500 mt-2">Free delivery on orders over £50. Under £50: £6.99 fee.</p>
+                            <div className="space-y-1.5 text-sm text-emerald-700">
+                                {DELIVERY_AREA_GROUPS.map((group) => (
+                                    <p key={group.range}>
+                                        <span className="font-bold">{group.range}:</span>{' '}
+                                        <span className="text-emerald-600">{group.areas}</span>
+                                    </p>
+                                ))}
+                            </div>
+                            <p className="text-xs text-emerald-500 mt-3">Free delivery on orders over £50. Under £50: £6.99 fee.</p>
                         </div>
                     </div>
 

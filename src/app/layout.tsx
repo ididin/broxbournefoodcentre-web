@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import {
+  DELIVERY_POSTCODES_SHORT,
+  DELIVERY_TOWNS,
+  SERVED_POSTAL_CODES,
+} from "@/lib/delivery-areas";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -12,10 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://broxbournefoodcentre.com"),
   title: {
     template: "%s | Broxbourne Food Centre",
-    default: "Broxbourne Food Centre | Local Supermarket & Grocery Delivery EN10, EN11, EN8, EN9",
+    default: `Broxbourne Food Centre | Local Supermarket & Grocery Delivery ${DELIVERY_POSTCODES_SHORT}`,
   },
   description:
-    "Your local online supermarket in Broxbourne. Order fresh groceries, fruit & veg, snacks, drinks, and household essentials with fast 24h home delivery across Broxbourne (EN10), Hoddesdon (EN11), Cheshunt & Waltham Cross (EN8), and Waltham Abbey (EN9).",
+    "Your local online supermarket in Broxbourne. Order fresh groceries, fruit & veg, snacks, drinks, and household essentials with fast 24h home delivery across EN1–EN11 (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon), SG11–SG13 (Ware, Hertford) and CM17–CM20 (Harlow).",
   keywords: [
     "grocery delivery near me",
     "delivery market near me",
@@ -23,17 +28,21 @@ export const metadata: Metadata = {
     "shopping supermarket near me",
     "local supermarket delivery EN10",
     "grocery delivery Hoddesdon EN11",
-    "supermarket delivery Cheshunt EN8",
+    "supermarket delivery Cheshunt EN7 EN8",
     "food delivery Waltham Cross EN8",
     "grocery delivery Waltham Abbey EN9",
+    "grocery delivery Enfield EN1 EN2 EN3",
+    "grocery delivery Barnet EN4 EN5",
+    "grocery delivery Potters Bar EN6",
+    "grocery delivery Ware Hertford SG11 SG12 SG13",
+    "grocery delivery Harlow CM17 CM18 CM19 CM20",
     "online food shopping Broxbourne",
-    "fresh groceries delivered EN10",
     "Broxbourne Food Centre",
   ],
   openGraph: {
     title: "Broxbourne Food Centre | Local Online Supermarket & Grocery Delivery",
     description:
-      "Shop fresh groceries, international foods, drinks & daily essentials online. Fast local home delivery within 24 hours in Broxbourne (EN10), Hoddesdon (EN11), Cheshunt & Waltham Cross (EN8), and Waltham Abbey (EN9).",
+      `Shop fresh groceries, international foods, drinks & daily essentials online. Fast local home delivery within 24 hours across ${DELIVERY_POSTCODES_SHORT}.`,
     url: "https://broxbournefoodcentre.com",
     siteName: "Broxbourne Food Centre",
     locale: "en_GB",
@@ -43,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Broxbourne Food Centre | Online Supermarket & Grocery Delivery",
     description:
-      "Fast 24h local grocery delivery across EN10, EN11, EN8 & EN9. Free delivery over £50.",
+      `Fast 24h local grocery delivery across ${DELIVERY_POSTCODES_SHORT}. Free delivery over £50.`,
   },
   robots: {
     index: true,
@@ -82,7 +91,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "GroceryStore",
     "name": "Broxbourne Food Centre",
-    "description": "Local neighbourhood supermarket and online grocery delivery market serving Broxbourne (EN10), Hoddesdon (EN11), Cheshunt & Waltham Cross (EN8), and Waltham Abbey (EN9).",
+    "description": `Local neighbourhood supermarket and online grocery delivery market serving ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow).`,
     "image": "https://broxbournefoodcentre.com/icon.png",
     "logo": "https://broxbournefoodcentre.com/icon.png",
     "@id": "https://broxbournefoodcentre.com/#grocerystore",
@@ -119,18 +128,12 @@ export default function RootLayout({
       "closes": "23:00"
     },
     "areaServed": [
-      { "@type": "City", "name": "Broxbourne" },
-      { "@type": "City", "name": "Hoddesdon" },
-      { "@type": "City", "name": "Cheshunt" },
-      { "@type": "City", "name": "Waltham Cross" },
-      { "@type": "City", "name": "Waltham Abbey" },
-      { "@type": "City", "name": "Wormley" },
-      { "@type": "City", "name": "Turnford" },
-      { "@type": "City", "name": "Nazeing" },
-      { "@type": "PostalAddress", "postalCode": "EN10", "addressCountry": "GB" },
-      { "@type": "PostalAddress", "postalCode": "EN11", "addressCountry": "GB" },
-      { "@type": "PostalAddress", "postalCode": "EN8", "addressCountry": "GB" },
-      { "@type": "PostalAddress", "postalCode": "EN9", "addressCountry": "GB" }
+      ...DELIVERY_TOWNS.map((name) => ({ "@type": "City", name })),
+      ...SERVED_POSTAL_CODES.map((postalCode) => ({
+        "@type": "PostalAddress",
+        postalCode,
+        addressCountry: "GB",
+      })),
     ],
     "priceRange": "£"
   };

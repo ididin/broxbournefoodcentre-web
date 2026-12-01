@@ -6,15 +6,16 @@ import { prisma } from '@/lib/prisma';
 import { Tag } from 'lucide-react';
 
 import type { Metadata } from 'next';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Broxbourne Food Centre | Local Supermarket & Grocery Delivery EN10, EN11, EN8, EN9',
+    absolute: `Broxbourne Food Centre | Local Supermarket & Grocery Delivery ${DELIVERY_POSTCODES_SHORT}`,
   },
   description:
-    'Shop fresh groceries, fruit & veg, drinks, snacks, and everyday essentials online. Fast 24-hour doorstep delivery in Broxbourne (EN10), Hoddesdon (EN11), Cheshunt & Waltham Cross (EN8), and Waltham Abbey (EN9). Free delivery over £50.',
+    `Shop fresh groceries, fruit & veg, drinks, snacks, and everyday essentials online. Fast 24-hour doorstep delivery across ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow). Free delivery over £50.`,
   alternates: {
     canonical: 'https://broxbournefoodcentre.com/',
   },
@@ -67,7 +68,7 @@ export default async function Home() {
   return (
     <div className="flex flex-col gap-16 pb-16">
       <h1 className="sr-only">
-        Broxbourne Food Centre — Local Online Supermarket &amp; Grocery Delivery in Broxbourne (EN10), Hoddesdon (EN11), Cheshunt &amp; Waltham Cross (EN8), and Waltham Abbey (EN9)
+        Broxbourne Food Centre — Local Online Supermarket &amp; Grocery Delivery across {DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford &amp; Harlow)
       </h1>
       <Slider slides={slides} />
 

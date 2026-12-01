@@ -6,6 +6,7 @@ import { Search, Loader2, Tag, Truck, Clock, MapPin, CreditCard, ShoppingBasket 
 import { useCartStore } from '@/store/useCartStore';
 import { useAgeStore } from '@/store/useAgeStore';
 import CartSidebar from '@/components/cart/CartSidebar';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export default function Shop() {
     const { items } = useCartStore();
@@ -120,13 +121,13 @@ export default function Shop() {
                     <div className="max-w-3xl">
                         <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-emerald-100 text-xs font-bold px-3 py-1 rounded-full mb-3">
                             <MapPin className="w-3.5 h-3.5" />
-                            Local Online Supermarket • EN10, EN11, EN8 &amp; EN9
+                            Local Online Supermarket • {DELIVERY_POSTCODES_SHORT}
                         </span>
                         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-2">
                             Fresh Local Grocery Delivery in Broxbourne &amp; Surrounding Areas
                         </h1>
                         <p className="text-emerald-50/90 text-sm sm:text-base leading-relaxed mb-5">
-                            Shop fresh fruit &amp; veg, dairy, bakery, international foods, drinks, and everyday essentials online from Broxbourne Food Centre. Fast 24-hour doorstep delivery across Broxbourne (EN10), Hoddesdon (EN11), Cheshunt &amp; Waltham Cross (EN8), and Waltham Abbey (EN9).
+                            Shop fresh fruit &amp; veg, dairy, bakery, international foods, drinks, and everyday essentials online from Broxbourne Food Centre. Fast 24-hour doorstep delivery across EN1–EN11 (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne &amp; Hoddesdon), SG11–SG13 (Ware &amp; Hertford), and CM17–CM20 (Harlow).
                         </p>
                     </div>
 

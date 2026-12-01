@@ -6,6 +6,7 @@ import { ShoppingCart, User, Menu, X, LogOut, LayoutDashboard } from 'lucide-rea
 import { useCartStore } from '@/store/useCartStore';
 import { useSession, signOut } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
+import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export default function Navbar() {
     const totalItems = useCartStore((state) => state.getTotalItems());
@@ -47,7 +48,7 @@ export default function Navbar() {
     return (
         <header className={`fixed top-0 w-full z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
             <div className="bg-emerald-600 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 text-center tracking-wide">
-                🚚 Delivery to: EN10, EN11, EN8 & EN9 | ⏱️ Delivered within 24 hours | 💷 Free Delivery £50+ (Under £50: £6.99 fee)
+                🚚 Delivery to: {DELIVERY_POSTCODES_SHORT} | ⏱️ Delivered within 24 hours | 💷 Free Delivery £50+ (Under £50: £6.99 fee)
             </div>
             <nav className="bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

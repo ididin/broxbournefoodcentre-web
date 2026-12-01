@@ -124,15 +124,35 @@ export default async function ProductPage(props: Props) {
       value: price >= 50 ? '0.00' : '6.99',
       currency: 'GBP',
     },
-    shippingDestination: {
-      '@type': 'DefinedRegion',
-      addressCountry: 'GB',
-      postalCodeRange: {
-        '@type': 'PostalCodeRangeSpecification',
-        postalCodeBegin: 'EN8',
-        postalCodeEnd: 'EN11',
+    shippingDestination: [
+      {
+        '@type': 'DefinedRegion',
+        addressCountry: 'GB',
+        postalCodeRange: {
+          '@type': 'PostalCodeRangeSpecification',
+          postalCodeBegin: 'EN1',
+          postalCodeEnd: 'EN11',
+        },
       },
-    },
+      {
+        '@type': 'DefinedRegion',
+        addressCountry: 'GB',
+        postalCodeRange: {
+          '@type': 'PostalCodeRangeSpecification',
+          postalCodeBegin: 'SG11',
+          postalCodeEnd: 'SG13',
+        },
+      },
+      {
+        '@type': 'DefinedRegion',
+        addressCountry: 'GB',
+        postalCodeRange: {
+          '@type': 'PostalCodeRangeSpecification',
+          postalCodeBegin: 'CM17',
+          postalCodeEnd: 'CM20',
+        },
+      },
+    ],
     deliveryTime: {
       '@type': 'ShippingDeliveryTime',
       handlingTime: {
