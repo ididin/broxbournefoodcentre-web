@@ -114,48 +114,49 @@ export default function Shop() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa]">
-            {/* Compact Local Delivery Banner */}
-            <section className="bg-gradient-to-r from-emerald-700 via-emerald-800 to-slate-900 text-white">
-                <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6">
-                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                        <div className="flex flex-col gap-1.5">
-                            <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-emerald-100 text-xs font-bold px-3 py-1 rounded-full w-fit">
-                                <MapPin className="w-3.5 h-3.5" />
-                                Local Delivery: EN10, EN11, EN8 &amp; EN9
-                            </span>
-                            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                                Fresh Local Grocery Delivery Straight to Your Door
-                            </h1>
-                        </div>
+            {/* Balanced Local SEO Delivery Banner */}
+            <section className="bg-gradient-to-br from-emerald-700 via-emerald-800 to-slate-900 text-white">
+                <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-8">
+                    <div className="max-w-3xl">
+                        <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-emerald-100 text-xs font-bold px-3 py-1 rounded-full mb-3">
+                            <MapPin className="w-3.5 h-3.5" />
+                            Local Online Supermarket • EN10, EN11, EN8 &amp; EN9
+                        </span>
+                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-2">
+                            Fresh Local Grocery Delivery in Broxbourne &amp; Surrounding Areas
+                        </h1>
+                        <p className="text-emerald-50/90 text-sm sm:text-base leading-relaxed mb-5">
+                            Shop fresh fruit &amp; veg, dairy, bakery, international foods, drinks, and everyday essentials online from Broxbourne Food Centre. Fast 24-hour doorstep delivery across Broxbourne (EN10), Hoddesdon (EN11), Cheshunt &amp; Waltham Cross (EN8), and Waltham Abbey (EN9).
+                        </p>
+                    </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 lg:max-w-3xl w-full">
-                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
-                                <Truck className="w-5 h-5 text-emerald-300 flex-shrink-0" />
-                                <div className="min-w-0">
-                                    <p className="font-bold text-xs leading-tight">Free Over £50</p>
-                                    <p className="text-[11px] text-emerald-100/80 leading-tight">£6.99 under £50</p>
-                                </div>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 flex items-center gap-3">
+                            <Truck className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                            <div>
+                                <p className="font-bold text-xs sm:text-sm leading-tight">Free Delivery Over £50</p>
+                                <p className="text-[11px] sm:text-xs text-emerald-100/80">£6.99 under £50</p>
                             </div>
-                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
-                                <Clock className="w-5 h-5 text-emerald-300 flex-shrink-0" />
-                                <div className="min-w-0">
-                                    <p className="font-bold text-xs leading-tight">Fast 24h</p>
-                                    <p className="text-[11px] text-emerald-100/80 leading-tight">Daily 7am–11pm</p>
-                                </div>
+                        </div>
+                        <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 flex items-center gap-3">
+                            <Clock className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                            <div>
+                                <p className="font-bold text-xs sm:text-sm leading-tight">Fast 24h Delivery</p>
+                                <p className="text-[11px] sm:text-xs text-emerald-100/80">Open daily 7am–11pm</p>
                             </div>
-                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
-                                <CreditCard className="w-5 h-5 text-emerald-300 flex-shrink-0" />
-                                <div className="min-w-0">
-                                    <p className="font-bold text-xs leading-tight">Online or Cash</p>
-                                    <p className="text-[11px] text-emerald-100/80 leading-tight">Card or at door</p>
-                                </div>
+                        </div>
+                        <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 flex items-center gap-3">
+                            <CreditCard className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                            <div>
+                                <p className="font-bold text-xs sm:text-sm leading-tight">Pay Online or Cash</p>
+                                <p className="text-[11px] sm:text-xs text-emerald-100/80">Secure card or at door</p>
                             </div>
-                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
-                                <ShoppingBasket className="w-5 h-5 text-emerald-300 flex-shrink-0" />
-                                <div className="min-w-0">
-                                    <p className="font-bold text-xs leading-tight">Fresh Stock</p>
-                                    <p className="text-[11px] text-emerald-100/80 leading-tight">Local store</p>
-                                </div>
+                        </div>
+                        <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 flex items-center gap-3">
+                            <ShoppingBasket className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                            <div>
+                                <p className="font-bold text-xs sm:text-sm leading-tight">Fresh Daily Stock</p>
+                                <p className="text-[11px] sm:text-xs text-emerald-100/80">Local neighbourhood store</p>
                             </div>
                         </div>
                     </div>
