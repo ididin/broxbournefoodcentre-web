@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import ProductCard from '@/components/ui/ProductCard';
-import { Search, Loader2, Tag } from 'lucide-react';
+import { Search, Loader2, Tag, Truck, Clock, MapPin, CreditCard, ShoppingBasket } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import { useAgeStore } from '@/store/useAgeStore';
 import CartSidebar from '@/components/cart/CartSidebar';
@@ -114,6 +114,54 @@ export default function Shop() {
 
     return (
         <div className="min-h-screen bg-[#f8f9fa]">
+            {/* Compact Local Delivery Banner */}
+            <section className="bg-gradient-to-r from-emerald-700 via-emerald-800 to-slate-900 text-white">
+                <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5 md:py-6">
+                    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                        <div className="flex flex-col gap-1.5">
+                            <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-emerald-100 text-xs font-bold px-3 py-1 rounded-full w-fit">
+                                <MapPin className="w-3.5 h-3.5" />
+                                Local Delivery: EN10, EN11, EN8 &amp; EN9
+                            </span>
+                            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">
+                                Fresh Local Grocery Delivery Straight to Your Door
+                            </h1>
+                        </div>
+
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 lg:max-w-3xl w-full">
+                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
+                                <Truck className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                                <div className="min-w-0">
+                                    <p className="font-bold text-xs leading-tight">Free Over £50</p>
+                                    <p className="text-[11px] text-emerald-100/80 leading-tight">£6.99 under £50</p>
+                                </div>
+                            </div>
+                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
+                                <Clock className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                                <div className="min-w-0">
+                                    <p className="font-bold text-xs leading-tight">Fast 24h</p>
+                                    <p className="text-[11px] text-emerald-100/80 leading-tight">Daily 7am–11pm</p>
+                                </div>
+                            </div>
+                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
+                                <CreditCard className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                                <div className="min-w-0">
+                                    <p className="font-bold text-xs leading-tight">Online or Cash</p>
+                                    <p className="text-[11px] text-emerald-100/80 leading-tight">Card or at door</p>
+                                </div>
+                            </div>
+                            <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3 py-2 flex items-center gap-2.5">
+                                <ShoppingBasket className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                                <div className="min-w-0">
+                                    <p className="font-bold text-xs leading-tight">Fresh Stock</p>
+                                    <p className="text-[11px] text-emerald-100/80 leading-tight">Local store</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             {/* Desktop Container */}
             <div className="max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row lg:gap-8 lg:p-8 lg:pt-8 p-4 sm:p-6">
                 
