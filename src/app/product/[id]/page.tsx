@@ -6,6 +6,7 @@ import ProductCard from '@/components/ui/ProductCard';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, ChevronRight } from 'lucide-react';
 import { buildProductSeo, SITE_URL, STORE_NAME } from '@/lib/seo';
+import { isPromotionCurrentlyActive, formatPromoDateRange } from '@/lib/promo';
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -49,6 +50,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     price: product.price,
     promoPrice: product.promoPrice,
     isPromoted: product.isPromoted,
+    promoStartDate: product.promoStartDate,
+    promoEndDate: product.promoEndDate,
     sellType: product.sellType,
     variants: product.variants,
   });
@@ -99,7 +102,9 @@ export default async function ProductPage(props: Props) {
     notFound();
   }
 
-  const price = product.isPromoted && product.promoPrice ? product.promoPrice : product.price;
+  const promoActive = isPromotionCurrentlyActive(product);
+  const price = promoActive && product.promoPrice ? product.promoPrice : product.price;
+  const promoDateLabel = promoActive ? formatPromoDateRange(product.promoStartDate, product.promoEndDate) : null;
   const categoryName = product.categoryRef?.name || product.category;
   const fullSlug = generateSlugId(product.name, product.id);
   const productUrl = `${SITE_URL}/product/${fullSlug}`;
@@ -113,6 +118,8 @@ export default async function ProductPage(props: Props) {
     price: product.price,
     promoPrice: product.promoPrice,
     isPromoted: product.isPromoted,
+    promoStartDate: product.promoStartDate,
+    promoEndDate: product.promoEndDate,
     sellType: product.sellType,
     variants: product.variants,
   });
@@ -273,7 +280,7 @@ export default async function ProductPage(props: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
         <div className="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex items-center justify-center min-h-[300px] relative">
-          {product.isPromoted && (
+          {promoActive && (
             <div className="absolute top-4 left-4 z-10 bg-red-500 text-white text-xs font-black px-3 py-1.5 rounded-lg shadow-sm">
               PROMO
             </div>
@@ -300,13 +307,18 @@ export default async function ProductPage(props: Props) {
             {product.name}
           </h1>
 
-          <div className="flex items-center gap-4 mb-6">
+          <div className="flex flex-wrap items-center gap-4 mb-6">
             <span className="text-3xl font-black text-slate-900">
               £{price.toFixed(2)}
             </span>
-            {product.isPromoted && product.promoPrice && (
+            {promoActive && product.promoPrice && (
               <span className="text-xl text-slate-400 line-through font-semibold">
                 £{product.price.toFixed(2)}
+              </span>
+            )}
+            {promoDateLabel && (
+              <span className="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                Online Offer: {promoDateLabel}
               </span>
             )}
           </div>

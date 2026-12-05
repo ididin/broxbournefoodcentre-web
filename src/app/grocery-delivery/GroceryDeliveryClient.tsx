@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { isPromotionCurrentlyActive } from '@/lib/promo';
 import ProductCard from '@/components/ui/ProductCard';
 import CartSidebar from '@/components/cart/CartSidebar';
 import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
@@ -29,6 +30,8 @@ export interface CleanProduct {
   price: number;
   promoPrice?: number | null;
   isPromoted?: boolean;
+  promoStartDate?: string | null;
+  promoEndDate?: string | null;
   isBestSeller?: boolean;
   imageUrl?: string | null;
   stockOut: boolean;
@@ -58,7 +61,7 @@ export default function GroceryDeliveryClient({ categories, products }: Props) {
       if (selectedCategory === 'All') {
         matchCat = true;
       } else if (selectedCategory === 'Special Offers') {
-        matchCat = Boolean(product.isPromoted);
+        matchCat = isPromotionCurrentlyActive(product);
       } else if (product.category === selectedCategory) {
         matchCat = true;
       } else {

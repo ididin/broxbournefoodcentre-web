@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/prisma';
 import { buildProductSeo, SITE_URL, STORE_NAME } from '@/lib/seo';
+import { isPromotionCurrentlyActive } from '@/lib/promo';
 import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
 
 export const dynamic = 'force-dynamic';
@@ -105,6 +106,8 @@ export async function GET() {
       price: product.price,
       promoPrice: product.promoPrice,
       isPromoted: product.isPromoted,
+      promoStartDate: product.promoStartDate,
+      promoEndDate: product.promoEndDate,
       sellType: product.sellType,
       variants: product.variants,
     });
@@ -112,10 +115,14 @@ export async function GET() {
     const cleanName = product.name.trim().replace(/\s+/g, ' ');
     const regularPrice = product.price;
     const hasSale =
-      Boolean(product.isPromoted) &&
+      isPromotionCurrentlyActive(product) &&
       typeof product.promoPrice === 'number' &&
       product.promoPrice > 0 &&
       product.promoPrice < regularPrice;
+    const saleEffectiveDate =
+      hasSale && product.promoStartDate && product.promoEndDate
+        ? `${product.promoStartDate.toISOString()}/${product.promoEndDate.toISOString()}`
+        : null;
 
     const effectivePrice = hasSale ? product.promoPrice! : regularPrice;
     const shippingPrice = effectivePrice >= 50 ? '0.00' : '6.99';
@@ -141,7 +148,11 @@ export async function GET() {
       <g:availability>${availability}</g:availability>
       <g:price>${regularPrice.toFixed(2)} GBP</g:price>${
         hasSale
-          ? `\n      <g:sale_price>${product.promoPrice!.toFixed(2)} GBP</g:sale_price>`
+          ? `\n      <g:sale_price>${product.promoPrice!.toFixed(2)} GBP</g:sale_price>${
+              saleEffectiveDate
+                ? `\n      <g:sale_price_effective_date>${escapeXml(saleEffectiveDate)}</g:sale_price_effective_date>`
+                : ''
+            }`
           : ''
       }
       <g:condition>new</g:condition>

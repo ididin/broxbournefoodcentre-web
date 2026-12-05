@@ -6,6 +6,7 @@ import { useCartStore } from '@/store/useCartStore';
 import { Plus, Minus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useAgeStore } from '@/store/useAgeStore';
+import { isPromotionCurrentlyActive } from '@/lib/promo';
 
 interface ProductVariant {
     weightLabel: string;
@@ -20,6 +21,8 @@ interface Product {
     price: number;
     promoPrice?: number | null;
     isPromoted?: boolean;
+    promoStartDate?: string | Date | null;
+    promoEndDate?: string | Date | null;
     imageUrl?: string | null;
     stockOut: boolean;
     sellType?: 'PIECE' | 'WEIGHT';
@@ -40,7 +43,7 @@ export default function ProductCard({ product }: { product: Product }) {
     const basePrice = activeVariant ? activeVariant.price : product.price;
     const promoPrice = activeVariant ? activeVariant.promoPrice : product.promoPrice;
     
-    const isPromoActive = product.isPromoted && promoPrice != null && promoPrice > 0;
+    const isPromoActive = isPromotionCurrentlyActive(product) && promoPrice != null && promoPrice > 0;
     const currentPrice = isPromoActive ? promoPrice! : basePrice;
     const currentOldPrice = isPromoActive ? basePrice : null;
     const currentVariantName = activeVariant ? activeVariant.weightLabel : undefined;

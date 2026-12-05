@@ -3,6 +3,7 @@ import BestSellersSlider from '@/components/ui/BestSellersSlider';
 import Link from 'next/link';
 import Image from 'next/image';
 import { prisma } from '@/lib/prisma';
+import { getActivePromoWhere } from '@/lib/promo';
 import { Tag } from 'lucide-react';
 
 import type { Metadata } from 'next';
@@ -39,9 +40,9 @@ export default async function Home() {
   });
 
   const promotedProducts = await prisma.product.findMany({
-    where: { isPromoted: true, stockOut: false },
+    where: { ...getActivePromoWhere(), stockOut: false },
     orderBy: { storeOrder: 'asc' },
-    take: 8,
+    take: 12,
     include: { 
       categoryRef: true,
       variants: { orderBy: { sortOrder: 'asc' } }

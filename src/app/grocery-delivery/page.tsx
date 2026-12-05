@@ -81,6 +81,8 @@ export default async function GroceryDeliveryPage() {
       price: p.price,
       promoPrice: p.promoPrice,
       isPromoted: p.isPromoted,
+      promoStartDate: p.promoStartDate ? p.promoStartDate.toISOString() : null,
+      promoEndDate: p.promoEndDate ? p.promoEndDate.toISOString() : null,
       isBestSeller: p.isBestSeller,
       imageUrl: p.imageUrl,
       stockOut: p.stockOut,

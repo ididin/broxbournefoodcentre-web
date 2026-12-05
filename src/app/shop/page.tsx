@@ -7,6 +7,7 @@ import { useCartStore } from '@/store/useCartStore';
 import { useAgeStore } from '@/store/useAgeStore';
 import CartSidebar from '@/components/cart/CartSidebar';
 import { DELIVERY_POSTCODES_SHORT } from '@/lib/delivery-areas';
+import { isPromotionCurrentlyActive } from '@/lib/promo';
 
 export default function Shop() {
     const { items } = useCartStore();
@@ -67,7 +68,7 @@ export default function Shop() {
         if (selectedCategory === 'All') {
             isInCategoryOrSub = true;
         } else if (selectedCategory === 'Special Offers') {
-            isInCategoryOrSub = product.isPromoted;
+            isInCategoryOrSub = isPromotionCurrentlyActive(product);
         } else if (pCat === selectedCategory) {
             isInCategoryOrSub = true;
         } else {

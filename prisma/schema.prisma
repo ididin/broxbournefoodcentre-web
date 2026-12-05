@@ -66,8 +66,10 @@ model Product {
   brand        String?
   stockOut     Boolean   @default(false)
   isBestSeller Boolean   @default(false)
-  isPromoted   Boolean   @default(false)
-  promoPrice   Float?
+  isPromoted     Boolean   @default(false)
+  promoPrice     Float?
+  promoStartDate DateTime?
+  promoEndDate   DateTime?
   storeOrder   Int       @default(0)
   sellType     SellType  @default(PIECE)
   createdAt    DateTime  @default(now())

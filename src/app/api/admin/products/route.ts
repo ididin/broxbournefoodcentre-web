@@ -20,11 +20,35 @@ export async function GET() {
     }
 }
 
+function parsePromoDate(value: unknown, boundary: 'start' | 'end'): Date | null {
+    if (value === null || value === undefined || value === '') return null;
+    if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if (!trimmed) return null;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+            return new Date(
+                boundary === 'start'
+                    ? `${trimmed}T00:00:00.000Z`
+                    : `${trimmed}T23:59:59.999Z`
+            );
+        }
+        const parsed = new Date(trimmed);
+        return Number.isNaN(parsed.getTime()) ? null : parsed;
+    }
+    return null;
+}
+
 export async function POST(req: Request) {
     try {
         const body = await req.json();
-        const { name, description, price, promoPrice, isPromoted, imageUrl, category, categoryId, brand, barcode, stockOut, isBestSeller, storeOrder, sellType, variants } = body;
-        
+        const { name, description, price, promoPrice, isPromoted, promoStartDate, promoEndDate, imageUrl, category, categoryId, brand, barcode, stockOut, isBestSeller, storeOrder, sellType, variants } = body;
+
+        const parsedStart = parsePromoDate(promoStartDate, 'start');
+        const parsedEnd = parsePromoDate(promoEndDate, 'end');
+        if (parsedStart && parsedEnd && parsedEnd < parsedStart) {
+            return NextResponse.json({ error: 'Promotion end date cannot be earlier than start date' }, { status: 400 });
+        }
+
         const newProduct = await prisma.product.create({
             data: {
                 name,
@@ -32,6 +56,8 @@ export async function POST(req: Request) {
                 price: Number(price),
                 promoPrice: promoPrice ? Number(promoPrice) : null,
                 isPromoted: isPromoted || false,
+                promoStartDate: parsedStart,
+                promoEndDate: parsedEnd,
                 imageUrl,
                 category,
                 categoryId: categoryId === '' ? null : categoryId,
@@ -60,7 +86,7 @@ export async function POST(req: Request) {
 export async function PUT(req: Request) {
     try {
         const body = await req.json();
-        const { id, name, description, price, promoPrice, isPromoted, imageUrl, category, categoryId, brand, barcode, stockOut, isBestSeller, storeOrder, sellType, variants } = body;
+        const { id, name, description, price, promoPrice, isPromoted, promoStartDate, promoEndDate, imageUrl, category, categoryId, brand, barcode, stockOut, isBestSeller, storeOrder, sellType, variants } = body;
 
         const updateData: any = {};
         if (name !== undefined) updateData.name = name;
@@ -68,6 +94,11 @@ export async function PUT(req: Request) {
         if (price !== undefined) updateData.price = Number(price);
         if (promoPrice !== undefined) updateData.promoPrice = promoPrice ? Number(promoPrice) : null;
         if (isPromoted !== undefined) updateData.isPromoted = isPromoted;
+        if (promoStartDate !== undefined) updateData.promoStartDate = parsePromoDate(promoStartDate, 'start');
+        if (promoEndDate !== undefined) updateData.promoEndDate = parsePromoDate(promoEndDate, 'end');
+        if (updateData.promoStartDate && updateData.promoEndDate && updateData.promoEndDate < updateData.promoStartDate) {
+            return NextResponse.json({ error: 'Promotion end date cannot be earlier than start date' }, { status: 400 });
+        }
         if (imageUrl !== undefined) updateData.imageUrl = imageUrl;
         if (category !== undefined) updateData.category = category;
         if (categoryId !== undefined) updateData.categoryId = categoryId === '' ? null : categoryId;

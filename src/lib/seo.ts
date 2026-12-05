@@ -7,6 +7,8 @@ export interface ProductSeoInput {
   price: number;
   promoPrice?: number | null;
   isPromoted?: boolean;
+  promoStartDate?: string | Date | null;
+  promoEndDate?: string | Date | null;
   sellType?: 'PIECE' | 'WEIGHT' | string;
   variants?: { weightLabel: string; price: number; promoPrice?: number | null }[];
 }
@@ -239,12 +241,15 @@ const GENERIC_BRANDS = new Set([
   'alcohol', 'tobacco', 'dairy', 'bakery', 'snacks', 'sweets', 'juice',
 ]);
 
+import { isPromotionCurrentlyActive } from '@/lib/promo';
+
 export function buildProductSeo(product: ProductSeoInput): ProductSeoOutput {
   const cleanName = product.name.trim().replace(/\s+/g, ' ');
   const categoryName = (product.category || 'Groceries').trim();
   const brand = product.brand?.trim();
+  const promoActive = isPromotionCurrentlyActive(product);
   const effectivePrice =
-    product.isPromoted && product.promoPrice ? product.promoPrice : product.price;
+    promoActive && product.promoPrice ? product.promoPrice : product.price;
   const priceText = `£${effectivePrice.toFixed(2)}`;
 
   const seed = hashString(`${product.id}:${cleanName}:${categoryName}`);
@@ -266,7 +271,7 @@ export function buildProductSeo(product: ProductSeoInput): ProductSeoOutput {
       : '';
 
   const promoHint =
-    product.isPromoted && product.promoPrice
+    promoActive && product.promoPrice
       ? ` On special offer at ${priceText}!`
       : ` Only ${priceText}.`;
 
