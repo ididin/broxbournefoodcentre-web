@@ -128,7 +128,7 @@ export default async function ProductPage(props: Props) {
     '@type': 'OfferShippingDetails',
     shippingRate: {
       '@type': 'MonetaryAmount',
-      value: price >= 50 ? '0.00' : '6.99',
+      value: price >= 20 ? '0.00' : '6.99',
       currency: 'GBP',
     },
     shippingDestination: [
@@ -336,7 +336,7 @@ export default async function ProductPage(props: Props) {
               </div>
               <div className="flex items-center gap-2 text-sm font-medium">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                Free Delivery Over £50
+                Free Delivery Over £20
               </div>
               <div className="flex items-center gap-2 text-sm font-medium">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />

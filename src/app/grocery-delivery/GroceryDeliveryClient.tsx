@@ -117,8 +117,8 @@ export default function GroceryDeliveryClient({ categories, products }: Props) {
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 flex items-center gap-3">
               <Truck className="w-6 h-6 text-emerald-300 flex-shrink-0" />
               <div>
-                <p className="font-bold text-sm">Free Delivery Over £50</p>
-                <p className="text-xs text-emerald-100/80">£6.99 under £50</p>
+                <p className="font-bold text-sm">Free Delivery Over £20</p>
+                <p className="text-xs text-emerald-100/80">£6.99 under £20</p>
               </div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm rounded-xl p-3.5 flex items-center gap-3">

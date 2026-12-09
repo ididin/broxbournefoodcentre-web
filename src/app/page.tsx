@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     absolute: `Broxbourne Food Centre | Local Supermarket & Grocery Delivery ${DELIVERY_POSTCODES_SHORT}`,
   },
   description:
-    `Shop fresh groceries, fruit & veg, drinks, snacks, and everyday essentials online. Fast 24-hour doorstep delivery across ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow). Free delivery over £50.`,
+    `Shop fresh groceries, fruit & veg, drinks, snacks, and everyday essentials online. Fast 24-hour doorstep delivery across ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow). Free delivery over £20.`,
   alternates: {
     canonical: 'https://broxbournefoodcentre.com/',
   },

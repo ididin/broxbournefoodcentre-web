@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ShoppingCart, User, Menu, X, LogOut, LayoutDashboard } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import { useSession, signOut } from 'next-auth/react';
@@ -11,16 +11,23 @@ export default function Navbar() {
     const totalItems = useCartStore((state) => state.getTotalItems());
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const { data: session } = useSession();
+    const headerRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
-        // Keep header offset consistent across all pages including /shop
-        document.documentElement.style.setProperty('--header-offset', '112px');
+        const updateHeaderOffset = () => {
+            if (headerRef.current) {
+                document.documentElement.style.setProperty('--header-offset', `${headerRef.current.offsetHeight}px`);
+            }
+        };
+        updateHeaderOffset();
+        window.addEventListener('resize', updateHeaderOffset);
+        return () => window.removeEventListener('resize', updateHeaderOffset);
     }, []);
 
     return (
-        <header className="fixed top-0 left-0 right-0 w-full z-50">
+        <header ref={headerRef} className="fixed top-0 left-0 right-0 w-full z-50">
             <div className="bg-emerald-600 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 text-center tracking-wide">
-                🚚 Delivery to: {DELIVERY_POSTCODES_SHORT} | ⏱️ Delivered within 24 hours | 💷 Free Delivery £50+ (Under £50: £6.99 fee)
+                🚚 Delivery to: {DELIVERY_POSTCODES_SHORT} | ⏱️ Delivered within 24 hours | 💷 Free Delivery £20+ (Under £20: £6.99 fee)
             </div>
             <nav className="bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

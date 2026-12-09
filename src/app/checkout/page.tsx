@@ -123,7 +123,7 @@ export default function CheckoutPage() {
         setIsSubmitting(true);
 
         const subtotal = getTotalPrice();
-        const deliveryFee = subtotal >= 50 ? 0 : 6.99;
+        const deliveryFee = subtotal >= 20 ? 0 : 6.99;
         const totalAmount = subtotal + deliveryFee;
 
         const city = POSTAL_CITY_MAP[formData.serviceArea] || 'UK';
@@ -403,11 +403,11 @@ export default function CheckoutPage() {
                             </div>
                             <div className="flex justify-between text-gray-600">
                                 <span>Delivery</span>
-                                <span>{getTotalPrice() >= 50 ? 'Free' : '£6.99'}</span>
+                                <span>{getTotalPrice() >= 20 ? 'Free' : '£6.99'}</span>
                             </div>
                             <div className="flex justify-between text-2xl font-bold mt-4 pt-4 border-t">
                                 <span>Total</span>
-                                <span>£{(getTotalPrice() + (getTotalPrice() >= 50 ? 0 : 6.99)).toFixed(2)}</span>
+                                <span>£{(getTotalPrice() + (getTotalPrice() >= 20 ? 0 : 6.99)).toFixed(2)}</span>
                             </div>
                         </div>
                     </div>

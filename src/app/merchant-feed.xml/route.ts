@@ -125,7 +125,7 @@ export async function GET() {
         : null;
 
     const effectivePrice = hasSale ? product.promoPrice! : regularPrice;
-    const shippingPrice = effectivePrice >= 50 ? '0.00' : '6.99';
+    const shippingPrice = effectivePrice >= 20 ? '0.00' : '6.99';
 
     const rawBrand = product.brand?.trim();
     const brand =

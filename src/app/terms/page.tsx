@@ -36,7 +36,7 @@ export default function TermsPage() {
             <Truck className="w-6 h-6 text-emerald-600 mb-2" />
             <h2 className="font-bold text-slate-900 text-sm">Local Delivery Areas</h2>
             <p className="text-xs text-slate-600 mt-1">
-              {DELIVERY_POSTCODES_SHORT} within 24 hours. Free over £50 (£6.99 under £50).
+              {DELIVERY_POSTCODES_SHORT} within 24 hours. Free over £20 (£6.99 under £20).
             </p>
           </div>
           <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
@@ -119,7 +119,7 @@ export default function TermsPage() {
               </li>
               <li>
                 <strong>Delivery Fees:</strong> Delivery is <strong>FREE</strong> on all orders of{' '}
-                <strong>£50.00 or more</strong>. Orders under £50.00 carry a flat local delivery fee of{' '}
+                <strong>£20.00 or more</strong>. Orders under £20.00 carry a flat local delivery fee of{' '}
                 <strong>£6.99</strong>.
               </li>
               <li>

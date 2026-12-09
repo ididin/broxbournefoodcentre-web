@@ -98,9 +98,9 @@ export default function CartDrawer() {
                             <span>£{getTotalPrice().toFixed(2)}</span>
                         </div>
 
-                        {getTotalPrice() < 50 ? (
+                        {getTotalPrice() < 20 ? (
                             <div className="text-sm text-amber-700 bg-amber-50 border border-amber-200 p-3 rounded-lg text-center font-medium shadow-sm">
-                                Add £{(50 - getTotalPrice()).toFixed(2)} more for Free Delivery.<br />
+                                Add £{(20 - getTotalPrice()).toFixed(2)} more for Free Delivery.<br />
                                 Otherwise £6.99 delivery fee applies.
                             </div>
                         ) : (

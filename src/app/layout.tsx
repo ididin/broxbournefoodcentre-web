@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Broxbourne Food Centre | Online Supermarket & Grocery Delivery",
     description:
-      `Fast 24h local grocery delivery across ${DELIVERY_POSTCODES_SHORT}. Free delivery over £50.`,
+      `Fast 24h local grocery delivery across ${DELIVERY_POSTCODES_SHORT}. Free delivery over £20.`,
   },
   robots: {
     index: true,
@@ -78,6 +78,7 @@ import Footer from "@/components/layout/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import { NextAuthProvider } from "@/providers/NextAuthProvider";
 import FloatingCart from "@/components/cart/FloatingCart";
+import ScrollToTop from "@/components/ui/ScrollToTop";
 import Script from "next/script";
 
 import AgeVerificationModal from "@/components/ui/AgeVerificationModal";
@@ -194,6 +195,7 @@ export default function RootLayout({
           <Navbar />
           <CartDrawer />
           <FloatingCart />
+          <ScrollToTop />
           <AgeVerificationModal />
           <main className="flex-grow pt-[140px] md:pt-[112px]">{children}</main>
           <Footer />

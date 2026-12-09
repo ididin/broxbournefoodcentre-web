@@ -78,9 +78,9 @@ export default function CartSidebar() {
                     <span className="text-emerald-600">£{getTotalPrice().toFixed(2)}</span>
                 </div>
 
-                {getTotalPrice() < 50 ? (
+                {getTotalPrice() < 20 ? (
                     <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 p-2.5 rounded-lg text-center font-bold">
-                        Add £{(50 - getTotalPrice()).toFixed(2)} more for Free Delivery. Otherwise £6.99 delivery fee applies.
+                        Add £{(20 - getTotalPrice()).toFixed(2)} more for Free Delivery. Otherwise £6.99 delivery fee applies.
                     </div>
                 ) : (
                     <div className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 p-2.5 rounded-lg text-center font-bold">

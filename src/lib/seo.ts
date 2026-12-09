@@ -228,11 +228,11 @@ const TITLE_PATTERNS = [
 ] as const;
 
 const DELIVERY_CLOSERS = [
-  'Delivered within 24 hours with free delivery on orders over £50.',
+  'Delivered within 24 hours with free delivery on orders over £20.',
   'Fast local doorstep delivery within 24h — pay online or at your door.',
-  'Enjoy quick home delivery within 24 hours (free over £50) from your local market.',
+  'Enjoy quick home delivery within 24 hours (free over £20) from your local market.',
   'Order online today for 24-hour doorstep delivery with card or cash on delivery.',
-  'Shop from home with reliable local delivery within 24 hours — free on £50+ baskets.',
+  'Shop from home with reliable local delivery within 24 hours — free on £20+ baskets.',
 ] as const;
 
 const GENERIC_BRANDS = new Set([
@@ -278,7 +278,7 @@ export function buildProductSeo(product: ProductSeoInput): ProductSeoOutput {
   // Concise, unique Meta Description (~120-158 chars) that ends cleanly
   const metaVariants = [
     `Buy ${cleanName} (${priceText}) online at ${STORE_NAME}. Fast local grocery delivery in ${area.short} (${area.postcodes}) within 24h.`,
-    `Order ${cleanName} for ${priceText} from your local supermarket in ${area.short}. Delivered to your door within 24h — free over £50.`,
+    `Order ${cleanName} for ${priceText} from your local supermarket in ${area.short}. Delivered to your door within 24h — free over £20.`,
     `Shop ${cleanName} (${priceText}) with fast ${intent} across ${area.short} (${area.postcodes}). Pay online or at your door.`,
     `Looking for ${cleanName} near you? Get ${noun} delivered in ${area.short} (${area.postcodes}) within 24h from ${STORE_NAME}.`,
     `Get ${cleanName} (${priceText}) delivered straight to your home in ${area.short}. Easy online food shopping from ${STORE_NAME}.`,

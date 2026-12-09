@@ -27,7 +27,7 @@ const FAQ_GROUPS = [
       },
       {
         q: 'How much does delivery cost?',
-        a: 'Delivery is completely FREE on orders of £50 or more. For orders under £50, there is a flat local delivery fee of £6.99.',
+        a: 'Delivery is completely FREE on orders of £20 or more. For orders under £20, there is a flat local delivery fee of £6.99.',
       },
     ],
   },

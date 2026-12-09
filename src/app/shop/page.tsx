@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import ProductCard from '@/components/ui/ProductCard';
-import { Search, Loader2, Tag, Truck, Clock, MapPin, CreditCard, ShoppingBasket } from 'lucide-react';
+import { Search, Loader2, Tag, Truck, Clock, MapPin, CreditCard, ShoppingBasket, SlidersHorizontal, X, ChevronDown } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import { useAgeStore } from '@/store/useAgeStore';
 import CartSidebar from '@/components/cart/CartSidebar';
@@ -18,6 +18,19 @@ export default function Shop() {
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
     const [selectedSubcategory, setSelectedSubcategory] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
+    const [isMobileCategoryOpen, setIsMobileCategoryOpen] = useState(false);
+    const productsTopRef = useRef<HTMLDivElement>(null);
+
+    const scrollToProductsTop = () => {
+        if (typeof window !== 'undefined' && productsTopRef.current) {
+            const headerOffset = parseInt(
+                getComputedStyle(document.documentElement).getPropertyValue('--header-offset') || '120',
+                10
+            );
+            const y = productsTopRef.current.getBoundingClientRect().top + window.scrollY - headerOffset - 12;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+    };
 
     const { requireVerification, isVerified } = useAgeStore();
 
@@ -91,12 +104,16 @@ export default function Shop() {
 
 
 
-    const handleCategoryClick = (categoryName: string) => {
+    const handleCategoryClick = (categoryName: string, shouldScroll = false) => {
         const isRestricted = /alcohol|tobacco|spirits|beer|wine/i.test(categoryName);
         
         const changeCategory = () => {
             setSelectedCategory(categoryName);
             setSelectedSubcategory(null);
+            setIsMobileCategoryOpen(false);
+            if (shouldScroll) {
+                setTimeout(scrollToProductsTop, 50);
+            }
         };
 
         if (isRestricted) {
@@ -136,8 +153,8 @@ export default function Shop() {
                         <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 flex items-center gap-3">
                             <Truck className="w-5 h-5 text-emerald-300 flex-shrink-0" />
                             <div>
-                                <p className="font-bold text-xs sm:text-sm leading-tight">Free Delivery Over £50</p>
-                                <p className="text-[11px] sm:text-xs text-emerald-100/80">£6.99 under £50</p>
+                                <p className="font-bold text-xs sm:text-sm leading-tight">Free Delivery Over £20</p>
+                                <p className="text-[11px] sm:text-xs text-emerald-100/80">£6.99 under £20</p>
                             </div>
                         </div>
                         <div className="bg-white/10 backdrop-blur-sm rounded-xl px-3.5 py-2.5 flex items-center gap-3">
@@ -231,43 +248,94 @@ export default function Shop() {
 
                 {/* Main Content Area */}
                 <main className="flex-1 min-w-0">
+                    <div ref={productsTopRef} />
 
-                    {/* Mobile: Main Categories Row */}
-                    <div className="flex lg:hidden gap-3 mb-4 overflow-x-auto pb-2 custom-scrollbar snap-x -mx-4 px-4 sm:-mx-6 sm:px-6">
-                        <button
-                            onClick={() => handleCategoryClick('All')}
-                            className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border transition-all flex-shrink-0 snap-start ${selectedCategory === 'All'
-                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md'
-                                : 'bg-white text-slate-600 border-slate-200 shadow-sm hover:border-emerald-500 hover:text-emerald-600'
-                                }`}
-                        >
-                            All Products
-                        </button>
-                        {categories.map((cat) => (
+                    {/* Mobile Sticky Category Filter Bar (always accessible while scrolling) */}
+                    <div
+                        className="lg:hidden sticky z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 py-2.5 mb-4 bg-[#f8f9fa]/95 backdrop-blur-md border-b border-gray-200/80 shadow-sm"
+                        style={{ top: 'var(--header-offset, 112px)' }}
+                    >
+                        <div className="flex items-center gap-2">
                             <button
-                                key={cat.id}
-                                onClick={() => handleCategoryClick(cat.name)}
-                                className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border transition-all flex-shrink-0 snap-start ${selectedCategory === cat.name
-                                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-md'
-                                    : 'bg-white text-slate-600 border-slate-200 shadow-sm hover:border-emerald-500 hover:text-emerald-600'
-                                    }`}
+                                type="button"
+                                onClick={() => setIsMobileCategoryOpen(true)}
+                                className="flex-shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm active:scale-95 transition-all"
                             >
-                                {cat.name}
+                                <SlidersHorizontal className="w-4 h-4" />
+                                <span>Categories</span>
+                                <ChevronDown className="w-3.5 h-3.5 opacity-80" />
                             </button>
-                        ))}
-                        <button
-                            onClick={() => handleCategoryClick('Special Offers')}
-                            className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border transition-all flex-shrink-0 snap-start flex items-center gap-1 ${selectedCategory === 'Special Offers'
-                                ? 'bg-red-600 text-white border-red-600 shadow-md'
-                                : 'bg-red-50 text-red-600 border-red-200 shadow-sm hover:bg-red-100'
-                                }`}
-                        >
-                            <Tag className="w-4 h-4" /> Special Offers
-                        </button>
+
+                            <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar snap-x py-0.5 flex-1">
+                                <button
+                                    onClick={() => handleCategoryClick('All', true)}
+                                    className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition-all flex-shrink-0 snap-start ${selectedCategory === 'All'
+                                        ? 'bg-emerald-50 text-emerald-700 border-emerald-500 shadow-sm'
+                                        : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-500 hover:text-emerald-600'
+                                        }`}
+                                >
+                                    All Products
+                                </button>
+                                {categories.map((cat) => (
+                                    <button
+                                        key={cat.id}
+                                        onClick={() => handleCategoryClick(cat.name, true)}
+                                        className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition-all flex-shrink-0 snap-start ${selectedCategory === cat.name
+                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-500 shadow-sm'
+                                            : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-500 hover:text-emerald-600'
+                                            }`}
+                                    >
+                                        {cat.name}
+                                    </button>
+                                ))}
+                                <button
+                                    onClick={() => handleCategoryClick('Special Offers', true)}
+                                    className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition-all flex-shrink-0 snap-start flex items-center gap-1 ${selectedCategory === 'Special Offers'
+                                        ? 'bg-red-600 text-white border-red-600 shadow-sm'
+                                        : 'bg-red-50 text-red-600 border-red-200 hover:bg-red-100'
+                                        }`}
+                                >
+                                    <Tag className="w-3.5 h-3.5" /> Special Offers
+                                </button>
+                            </div>
+                        </div>
+
+                        {/* Subcategory Pills inside sticky mobile bar */}
+                        {selectedCategory !== 'All' && activeSubcategories.length > 0 && (
+                            <div className="flex gap-2 mt-2 overflow-x-auto pb-0.5 custom-scrollbar snap-x">
+                                <button
+                                    onClick={() => {
+                                        setSelectedSubcategory(null);
+                                        setTimeout(scrollToProductsTop, 50);
+                                    }}
+                                    className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border transition-all flex-shrink-0 snap-start ${selectedSubcategory === null
+                                        ? 'bg-emerald-600 text-white border-emerald-600'
+                                        : 'bg-white text-slate-600 border-slate-200'
+                                        }`}
+                                >
+                                    All {selectedCategory}
+                                </button>
+                                {activeSubcategories.map((sub: string) => (
+                                    <button
+                                        key={sub}
+                                        onClick={() => {
+                                            setSelectedSubcategory(sub);
+                                            setTimeout(scrollToProductsTop, 50);
+                                        }}
+                                        className={`whitespace-nowrap px-3 py-1 rounded-full text-xs font-bold border transition-all flex-shrink-0 snap-start ${selectedSubcategory === sub
+                                            ? 'bg-emerald-600 text-white border-emerald-600'
+                                            : 'bg-white text-slate-600 border-slate-200'
+                                            }`}
+                                    >
+                                        {sub}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
                     </div>
 
                     {/* Sticky Search and Title Header */}
-                    <div className="lg:sticky z-30 lg:bg-[#f8f9fa] lg:pb-4 lg:pt-4 transition-all duration-300" style={{ top: 'var(--header-offset, 112px)' }}>
+                    <div className="lg:sticky z-20 lg:bg-[#f8f9fa] lg:pb-4 lg:pt-4 transition-all duration-300" style={{ top: 'var(--header-offset, 112px)' }}>
                         {/* Search Header */}
                         <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col justify-between gap-4 mb-6">
                             <div className="relative w-full">
@@ -288,33 +356,6 @@ export default function Shop() {
                                 />
                             </div>
                         </div>
-
-                        {/* Subcategory Pills */}
-                        {selectedCategory !== 'All' && activeSubcategories.length > 0 && (
-                            <div className="flex lg:hidden gap-3 mb-6 overflow-x-auto pb-2 custom-scrollbar snap-x -mx-4 px-4 sm:-mx-6 sm:px-6">
-                                <button
-                                    onClick={() => setSelectedSubcategory(null)}
-                                    className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border transition-all flex-shrink-0 snap-start ${selectedSubcategory === null
-                                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-md'
-                                        : 'bg-white text-slate-600 border-slate-200 shadow-sm hover:border-emerald-500 hover:text-emerald-600'
-                                        }`}
-                                >
-                                    All {selectedCategory}
-                                </button>
-                                {activeSubcategories.map((sub: string) => (
-                                    <button
-                                        key={sub}
-                                        onClick={() => setSelectedSubcategory(sub)}
-                                        className={`whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold border transition-all flex-shrink-0 snap-start ${selectedSubcategory === sub
-                                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-md'
-                                            : 'bg-white text-slate-600 border-slate-200 shadow-sm hover:border-emerald-500 hover:text-emerald-600'
-                                            }`}
-                                    >
-                                        {sub}
-                                    </button>
-                                ))}
-                            </div>
-                        )}
 
                         {/* Products Grid Title */}
                         <h1 className="text-2xl font-extrabold text-slate-900 lg:mb-2 mb-6">
@@ -350,6 +391,90 @@ export default function Shop() {
                 {/* Right Sidebar - Desktop Cart (inside flex-row so it stays pinned on the right) */}
                 <CartSidebar />
             </div>
+
+            {/* Mobile Category Filter Bottom Sheet */}
+            {isMobileCategoryOpen && (
+                <div className="lg:hidden fixed inset-0 z-[70] flex flex-col justify-end">
+                    <div
+                        className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+                        onClick={() => setIsMobileCategoryOpen(false)}
+                    />
+                    <div className="relative bg-white rounded-t-3xl shadow-2xl max-h-[82vh] flex flex-col z-10 overflow-hidden">
+                        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
+                            <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <SlidersHorizontal className="w-5 h-5 text-emerald-600" />
+                                Browse Categories
+                            </h2>
+                            <button
+                                type="button"
+                                onClick={() => setIsMobileCategoryOpen(false)}
+                                className="p-2 rounded-full hover:bg-gray-100 text-slate-500"
+                                aria-label="Close categories"
+                            >
+                                <X className="w-5 h-5" />
+                            </button>
+                        </div>
+
+                        <div className="overflow-y-auto p-4 space-y-2 custom-scrollbar">
+                            <button
+                                onClick={() => handleCategoryClick('All', true)}
+                                className={`w-full text-left px-4 py-3 rounded-xl font-bold transition-all ${selectedCategory === 'All'
+                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                    : 'text-slate-700 hover:bg-slate-50'
+                                    }`}
+                            >
+                                All Products
+                            </button>
+
+                            {categories.map((cat) => (
+                                <div key={cat.id}>
+                                    <button
+                                        onClick={() => handleCategoryClick(cat.name, true)}
+                                        className={`w-full text-left px-4 py-3 rounded-xl font-bold transition-all ${selectedCategory === cat.name
+                                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                            : 'text-slate-700 hover:bg-slate-50'
+                                            }`}
+                                    >
+                                        {cat.name}
+                                    </button>
+                                    {cat.subcategories.length > 0 && selectedCategory === cat.name && (
+                                        <div className="mt-1.5 ml-4 pl-3 border-l-2 border-emerald-100 space-y-1">
+                                            {cat.subcategories.map((sub: string) => (
+                                                <button
+                                                    key={sub}
+                                                    onClick={() => {
+                                                        setSelectedSubcategory(sub);
+                                                        setIsMobileCategoryOpen(false);
+                                                        setTimeout(scrollToProductsTop, 50);
+                                                    }}
+                                                    className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold transition-all ${selectedSubcategory === sub
+                                                        ? 'bg-emerald-600 text-white'
+                                                        : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'
+                                                        }`}
+                                                >
+                                                    {sub}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+
+                            <div className="pt-2 border-t border-gray-100 mt-2">
+                                <button
+                                    onClick={() => handleCategoryClick('Special Offers', true)}
+                                    className={`w-full text-left px-4 py-3 rounded-xl font-bold transition-all flex items-center gap-2 ${selectedCategory === 'Special Offers'
+                                        ? 'bg-red-50 text-red-700 border border-red-200'
+                                        : 'text-red-600 hover:bg-red-50'
+                                        }`}
+                                >
+                                    <Tag className="w-5 h-5" /> Special Offers
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

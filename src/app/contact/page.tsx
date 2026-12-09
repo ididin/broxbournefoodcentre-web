@@ -95,7 +95,7 @@ export default function ContactPage() {
                                     </p>
                                 ))}
                             </div>
-                            <p className="text-xs text-emerald-500 mt-3">Free delivery on orders over £50. Under £50: £6.99 fee.</p>
+                            <p className="text-xs text-emerald-500 mt-3">Free delivery on orders over £20. Under £20: £6.99 fee.</p>
                         </div>
                     </div>
 
