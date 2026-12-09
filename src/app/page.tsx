@@ -58,8 +58,8 @@ export default async function Home() {
   if (!banner) {
     banner = {
       id: '',
-      heading: 'Fast Delivery in Broxbourne',
-      subtext: 'We deliver your favorite groceries and house essentials within 24 hours right to your doorstep. Guaranteed freshness.',
+      heading: 'Fast 24h Local Delivery Across EN, SG & CM',
+      subtext: `We deliver fresh groceries, Mediterranean specialities, and household essentials within 24 hours across ${DELIVERY_POSTCODES_SHORT} (Enfield, Barnet, Potters Bar, Cheshunt, Waltham Cross, Waltham Abbey, Broxbourne, Hoddesdon, Ware, Hertford & Harlow).`,
       btnText: 'Start Shopping Now',
       btnHref: '/shop',
       image: '/delivery-banner.png',

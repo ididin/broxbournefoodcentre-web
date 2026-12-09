@@ -115,7 +115,7 @@ export default function Shop() {
     }
 
     return (
-        <div className="min-h-screen bg-[#f8f9fa]">
+        <div className="min-h-screen bg-[#f8f9fa] overflow-x-clip">
             {/* Balanced Local SEO Delivery Banner */}
             <section className="bg-gradient-to-br from-emerald-700 via-emerald-800 to-slate-900 text-white">
                 <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-7 md:py-8">
@@ -339,17 +339,17 @@ export default function Shop() {
                             </button>
                         </div>
                     ) : (
-                        <div className="grid gap-3 sm:gap-4 lg:gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                        <div className={`grid gap-3 sm:gap-4 lg:gap-5 ${items.length > 0 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5'}`}>
                             {filteredProducts.map((product) => (
                                 <ProductCard key={product.id} product={product} />
                             ))}
                         </div>
                     )}
                 </main>
-            </div>
 
-            {/* Right Sidebar - Desktop Cart */}
-            <CartSidebar />
+                {/* Right Sidebar - Desktop Cart (inside flex-row so it stays pinned on the right) */}
+                <CartSidebar />
+            </div>
         </div>
     );
 }

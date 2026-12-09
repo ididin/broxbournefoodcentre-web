@@ -18,17 +18,25 @@ const FALLBACK_SLIDES: Slide[] = [
         id: 'f1',
         image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80',
         title: 'Fresh Groceries Delivered Daily',
-        subtitle: 'Order online and get it delivered within 24 hours.',
-        btnText: 'Shop Now',
-        href: '/shop'
+        subtitle: 'Order crisp fruit, veg & everyday essentials delivered within 24 hours.',
+        btnText: 'Shop Fresh Produce',
+        href: '/shop?category=Fruits%20%26%20Vegetables'
     },
     {
         id: 'f2',
-        image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1200&q=80',
-        title: 'Huge Variety of Products',
-        subtitle: 'From local produce to thousands of household items.',
-        btnText: 'View Categories',
-        href: '/#categories'
+        image: '/banner-mediterranean.jpg',
+        title: 'Authentic Mediterranean Flavours',
+        subtitle: 'Hand-picked olives, artisan cheeses, extra virgin olive oils, spices & warm bakery favourites.',
+        btnText: 'Explore Mediterranean',
+        href: '/shop?category=Food'
+    },
+    {
+        id: 'f3',
+        image: '/banner-international.jpg',
+        title: 'Flavours From Around the World',
+        subtitle: 'Discover Turkish, Italian, European & international pantry staples all in one local market.',
+        btnText: 'Shop International',
+        href: '/shop'
     }
 ];
 
@@ -57,7 +65,7 @@ export default function Slider({ slides = [] }: { slides?: Slide[] }) {
                         priority={index === 0}
                         className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/45 to-black/30 flex items-center justify-center">
                         <div className="text-center px-4 max-w-3xl transform transition-transform duration-700 translate-y-0">
                             <h2 className="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-md">
                                 {slide.title}
