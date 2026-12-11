@@ -67,7 +67,7 @@ export default function Navbar() {
 
                             {session ? (
                                 <div className="flex items-center space-x-4">
-                                    <Link href={session.user.role === 'ADMIN' ? '/admin/dashboard' : '/profile'} className="text-slate-600 hover:text-emerald-600 transition-colors flex items-center gap-1">
+                                    <Link href={session.user.role === 'ADMIN' ? '/admin' : '/profile'} className="text-slate-600 hover:text-emerald-600 transition-colors flex items-center gap-1">
                                         {session.user.role === 'ADMIN' ? <LayoutDashboard className="h-5 w-5" /> : <User className="h-6 w-6" />}
                                     </Link>
                                     <button onClick={() => signOut()} className="text-slate-600 hover:text-red-600 transition-colors">
@@ -118,8 +118,8 @@ export default function Navbar() {
                         <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block text-slate-600 font-semibold">Contact</Link>
                         <Link href="/order-tracking" onClick={() => setIsMobileMenuOpen(false)} className="block text-slate-600 font-semibold">Track Order</Link>
                         {session && (
-                            <Link href={session.user.role === 'ADMIN' ? '/admin/dashboard' : '/profile'} onClick={() => setIsMobileMenuOpen(false)} className="block text-emerald-600 font-semibold border-t pt-2">
-                                Profile ({session.user.name || session.user.email})
+                            <Link href={session.user.role === 'ADMIN' ? '/admin' : '/profile'} onClick={() => setIsMobileMenuOpen(false)} className="block text-emerald-600 font-semibold border-t pt-2">
+                                {session.user.role === 'ADMIN' ? 'Admin Panel' : `Profile (${session.user.name || session.user.email})`}
                             </Link>
                         )}
                     </div>
